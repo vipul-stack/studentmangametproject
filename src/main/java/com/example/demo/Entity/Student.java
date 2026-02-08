@@ -10,7 +10,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonValue;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 @Entity
 @Table(name = "Student_Details")
@@ -31,9 +32,12 @@ public class Student {
 
 	@Column(name = "Student_Email", nullable = false)
 	private String email;
+
+    @JsonIgnore
 	@Column(name = "Student_UserName", nullable = false, unique = true)
 	private String username;
 
+    @JsonIgnore
 	@Column(name = "Student_password", nullable = false)
 	private String password;
 

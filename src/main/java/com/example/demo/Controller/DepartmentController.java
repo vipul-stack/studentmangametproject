@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.Entity.Department;
-import com.example.demo.Entity.Student;
+
 import com.example.demo.ServiceImpl.DepartmentServiceImpl;
 
 @CrossOrigin(origins = "http://localhost:3000")
@@ -23,7 +23,11 @@ import com.example.demo.ServiceImpl.DepartmentServiceImpl;
 public class DepartmentController {
 
 	@Autowired
-	private DepartmentServiceImpl departmentServiceImpl;
+	private final DepartmentServiceImpl departmentServiceImpl;
+
+    DepartmentController(DepartmentServiceImpl departmentServiceImpl) {
+        this.departmentServiceImpl = departmentServiceImpl;
+    }
 
 	@PostMapping("/addDept")
 	public void addDepartment(@RequestBody Department dep) {
@@ -44,10 +48,7 @@ public class DepartmentController {
 	public boolean updatedDept(@PathVariable int id, @RequestBody Department department) {
 
 		Department d1 = departmentServiceImpl.updateDepartment(id, department);
-		if (d1 != null) {
-			return true;
-		}
-		return false;
-	}
+        return d1 != null;
+    }
 
 }

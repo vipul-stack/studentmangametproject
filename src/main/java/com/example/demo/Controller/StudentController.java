@@ -2,8 +2,8 @@ package com.example.demo.Controller;
 
 import java.util.List;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.convert.DtoInstantiatingConverter;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,22 +24,19 @@ import com.example.demo.dto.ResetPasswordDto;
 @RequestMapping("/students")
 public class StudentController {
 
+
 	@Autowired
 	private StudentServiceImpl studentserviceImpl;
 	
 	@GetMapping("/getAllStudent")
 	public List<Student> getAllStudents(){
-		 List<Student> listOfStudent = studentserviceImpl.getAllStudents();
-		 return listOfStudent;
+        return studentserviceImpl.getAllStudents();
 	}
 	@PostMapping("/add")
 	public Boolean addStudentStatus(@RequestBody Student student) {
 		Student s1=studentserviceImpl.createStudent(student);
-		if(s1!=null) {
-			return true;
-		}
-		return false;
-	}
+        return s1 != null;
+    }
 //	@GetMapping("/getbyemail/{email}")
 //	public String findStudentByStudentEmailId(@PathVariable String email) {
 //	
@@ -53,11 +50,8 @@ public class StudentController {
 	@PutMapping("/updatestudent/{id}")
 	public boolean updateStudentDetails(@PathVariable int id,@RequestBody Student stu) {
 		Student st=studentserviceImpl.updateStudent(id, stu);
-	if(st!=null) {
-		return true;
-	}
-	return false;
-	}
+        return st != null;
+    }
 	@DeleteMapping("/delete/{id}")
 	public void deleteStudent(@PathVariable int id) {
 		studentserviceImpl.deleteStudent(id);
@@ -75,11 +69,8 @@ public class StudentController {
 	@PostMapping("/login")
 	public boolean loginprocess(@RequestBody LoginDto dto) {
 		Student s1 =studentserviceImpl.login(dto.getUserName(), dto.getPassword());
-		if(s1!=null) {
-			return true;
-		}
-		return false;
-	}
+        return s1 != null;
+    }
 	@PutMapping("/resetPassword")
 public String resetPassword(@RequestBody ResetPasswordDto resetpass) {
 		Student s1=studentserviceImpl.changePassword(resetpass.getId(), resetpass.getOldPass(), resetpass.getNewPass());
