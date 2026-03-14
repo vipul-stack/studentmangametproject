@@ -1,7 +1,7 @@
 package com.example.demo.ServiceImpl;
 
 import java.util.List;
-import java.util.Optional;
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.example.demo.DAO.DepartmentDAO;
 import com.example.demo.DAO.StudentDAO;
 import com.example.demo.Entity.Department;
+import com.example.demo.Entity.Role;
 import com.example.demo.Entity.Student;
 import com.example.demo.Service.StudentService;
 
@@ -38,6 +39,7 @@ public class StudentServiceImpl implements StudentService {
 	public Student createStudent(Student student) {
 		  student.setUsername(student.getStudentname().toLowerCase().replace(" ", "") + "0");
 		    student.setPassword("dept123");
+		    student.setRole(Role.STUDENT);
 
 		   
 		return studentdao.save(student);
@@ -87,13 +89,11 @@ public class StudentServiceImpl implements StudentService {
 	@Override
 	public Student changePassword(int studentId, String oldPassword, String newPassword) {
 		Student stu=studentdao.findById(studentId).get();
-		if(stu!=null) {
-			if(stu.getPassword().equals(oldPassword)) {
-				stu.setPassword(newPassword);
-				return studentdao.save(stu);
-			}
-		}
-		return null;
+        if (stu.getPassword().equals(oldPassword)) {
+            stu.setPassword(newPassword);
+            return studentdao.save(stu);
+        }
+        return null;
 	}
 
 }

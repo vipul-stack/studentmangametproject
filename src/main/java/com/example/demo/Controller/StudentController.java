@@ -15,9 +15,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.Entity.Student;
+import com.example.demo.Security.RoleAuthorizationUtil;
 import com.example.demo.ServiceImpl.StudentServiceImpl;
 import com.example.demo.dto.LoginDto;
 import com.example.demo.dto.ResetPasswordDto;
+import com.example.demo.dto.StudentResponseDto;
 
 @CrossOrigin(origins = "http://localhost:3000")
 @RestController
@@ -28,6 +30,9 @@ public class StudentController {
 	@Autowired
 	private StudentServiceImpl studentserviceImpl;
 	
+	@Autowired
+	private RoleAuthorizationUtil roleAuthorizationUtil;
+
 	@GetMapping("/getAllStudent")
 	public List<Student> getAllStudents(){
         return studentserviceImpl.getAllStudents();
@@ -80,5 +85,26 @@ public String resetPassword(@RequestBody ResetPasswordDto resetpass) {
 		return "something went wrong";
 	}
 	
-	
+	@GetMapping("/role/{id}")
+	public StudentResponseDto getStudentRole(@PathVariable int id) {
+		Student student = studentserviceImpl.getStudentById(id);
+		if (student != null) {
+			return new StudentResponseDto(student.getStudentId(), student.getStudentname(), student.getEmail(), student.getRole());
+		}
+		return new StudentResponseDto("Student not found");
+	}
+
+	@GetMapping("/checkRole/{id}/{role}")
+	public boolean checkStudentRole(@PathVariable int id, @PathVariable String role) {
+		Student student = studentserviceImpl.getStudentById(id);
+		if (student != null) {
+			try {
+				return roleAuthorizationUtil.hasRole(student, Enum.valueOf(com.example.demo.Entity.Role.class, role.toUpperCase()));
+			} catch (IllegalArgumentException e) {
+				return false;
+			}
+		}
+		return false;
+	}
+
 }

@@ -2,6 +2,8 @@ package com.example.demo.Entity;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -11,8 +13,12 @@ import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Getter;
+import lombok.Setter;
 
 
+@Setter
+@Getter
 @Entity
 @Table(name = "Student_Details")
 public class Student {
@@ -46,74 +52,14 @@ public class Student {
 	@JsonBackReference
 	private Department department;
 
-	public int getStudentId() {
-		return studentId;
-	}
+	@Enumerated(EnumType.STRING)
+	@Column(name = "Student_Role", nullable = false)
+	private Role role = Role.STUDENT;
 
-	public void setStudentId(int studentId) {
-		this.studentId = studentId;
-	}
-
-	public String getStudentname() {
-		return Studentname;
-	}
-
-	public void setStudentname(String studentname) {
-		Studentname = studentname;
-	}
-
-	public String getStudentAddress() {
-		return StudentAddress;
-	}
-
-	public String getUsername() {
-		return username;
-	}
-
-	public void setUsername(String username) {
-		this.username = username;
-	}
-
-	public String getPassword() {
-		return password;
-	}
-
-	public void setPassword(String password) {
-		this.password = password;
-	}
-
-	public void setStudentAddress(String studentAddress) {
-		StudentAddress = studentAddress;
-	}
-
-	public long getStudentNumber() {
-		return StudentNumber;
-	}
-
-	public void setStudentNumber(long studentNumber) {
-		StudentNumber = studentNumber;
-	}
-
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-	}
-
-	public Department getDepartment() {
-		return department;
-	}
-
-	public void setDepartment(Department department) {
-		this.department = department;
-	}
-
-	@Override
+    @Override
 	public String toString() {
 		return "Student [studentId=" + studentId + ", Studentname=" + Studentname + ", StudentAddress=" + StudentAddress
-				+ ", StudentNumber=" + StudentNumber + ", email=" + email + ", department=" + department + "]";
+				+ ", StudentNumber=" + StudentNumber + ", email=" + email + ", role=" + role + ", department=" + department + "]";
 	}
 
 }

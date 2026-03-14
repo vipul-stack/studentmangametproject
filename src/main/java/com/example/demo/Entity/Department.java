@@ -9,9 +9,10 @@ import javax.persistence.Id;
 import javax.persistence.OneToMany;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import lombok.Data;
 
 import java.util.List;
-
+@Data
 @Entity
 public class Department {
 @Id
@@ -26,33 +27,6 @@ private String departmentname;
 @JsonManagedReference
 private List<Student> listStudent;
 
-public int getDepId() {
-	return DepId;
-}
-
-public void setDepId(int depId) {
-	DepId = depId;
-}
-
-public String getDepartmentname() {
-	return departmentname;
-}
-
-public void setDepartmentname(String departmentname) {
-	this.departmentname = departmentname;
-}
-
-public List<Student> getListStudent() {
-	return listStudent;
-}
-
-public void setListStudent(List<Student> listStudent) {
-	this.listStudent = listStudent;
-}
-@Override
-public String toString() {
-    return "Department [depId=" + DepId + ", departmentName=" + departmentname + "]";
-}
 
 
 

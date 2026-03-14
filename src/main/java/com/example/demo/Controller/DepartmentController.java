@@ -34,7 +34,7 @@ public class DepartmentController {
 		departmentServiceImpl.createDepartment(dep);
 	}
 
-	@GetMapping
+	@GetMapping("/getallDepertment")
 	public List<Department> showAllDeptarment() {
 		return departmentServiceImpl.getAllDepartments();
 	}
