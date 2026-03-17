@@ -37,6 +37,8 @@ public class StudentController {
 	public List<Student> getAllStudents(){
         return studentserviceImpl.getAllStudents();
 	}
+
+
 	@PostMapping("/add")
 	public Boolean addStudentStatus(@RequestBody Student student) {
 		Student s1=studentserviceImpl.createStudent(student);
